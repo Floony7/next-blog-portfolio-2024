@@ -1,7 +1,21 @@
-import { technicalExpertise } from "@/data";
 import Image from "next/image";
 import Link from "next/link";
+import {
+  SiNestjs,
+  SiNextdotjs,
+  SiNodedotjs,
+  SiReact,
+  SiTypescript,
+} from "react-icons/si";
 import GlassPanel from "./glass-panel";
+
+const technologyLogos = [
+  { name: "React", Icon: SiReact },
+  { name: "Next.js", Icon: SiNextdotjs },
+  { name: "TypeScript", Icon: SiTypescript },
+  { name: "Node.js", Icon: SiNodedotjs },
+  { name: "NestJS", Icon: SiNestjs },
+];
 
 export const Hero = () => {
   return (
@@ -14,16 +28,17 @@ export const Hero = () => {
           </p>
 
           <div className="space-y-5">
-            <h1 className="max-w-4xl text-5xl font-semibold leading-[0.96] tracking-normal sm:text-6xl lg:text-7xl">
-              <span className="gradient-text">Fred Lunjevich</span>
+            <h1 className="max-w-5xl text-balance text-3xl font-semibold leading-[1.02] tracking-normal sm:text-5xl lg:text-6xl">
+              <span className="gradient-text">Crafting Exceptional</span>
+              <span className="gradient-text-reverse">
+                {" "}
+                Digital Experiences.
+              </span>
             </h1>
             <p className="max-w-2xl text-xl leading-relaxed text-[var(--clr-muted)] sm:text-2xl">
-              I build production React, TypeScript and Next.js applications for
-              ecommerce, headless CMS and API-heavy product work.
-            </p>
-            <p className="max-w-2xl text-lg leading-relaxed text-[var(--clr-muted)]">
-              I&apos;m working on expanding my expertise with Node.js, API
-              design and backend architecture.
+              I solve complex frontend problems with React, TypeScript and
+              Next.js, making applications faster, more accessible and
+              frictionless.
             </p>
           </div>
 
@@ -42,10 +57,18 @@ export const Hero = () => {
             </Link>
           </div>
 
-          <ul className="flex list-none flex-wrap gap-2 p-0">
-            {technicalExpertise.map((skill) => (
-              <li key={skill} className="soft-tag">
-                {skill}
+          <ul
+            role="list"
+            aria-label="Technologies"
+            className="flex justify-around list-none mx-auto lg:mx-0 gap-4 p-0 text-[var(--clr-muted)] sm:gap-5"
+          >
+            {technologyLogos.map(({ name, Icon }) => (
+              <li key={name} title={name}>
+                <Icon
+                  aria-hidden="true"
+                  className="h-10 w-10 sm:h-11 sm:w-11"
+                />
+                <span className="sr-only">{name}</span>
               </li>
             ))}
           </ul>
