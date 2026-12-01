@@ -1,3 +1,4 @@
+import Link from "next/link";
 import FplRank2 from "@/components/fpl-rank2";
 import { ProfilePic } from "@/components/profile-pic";
 import { userData } from "@/data";
@@ -12,6 +13,12 @@ export default function About() {
         From disillusioned digital marketer to{" "}
         <span className="gradient-text">thriving developer</span>
       </h1>
+      <Link
+        href="/about/resume"
+        className="glass-panel mt-6 inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm font-semibold text-[var(--clr-teal-accent)] transition-colors hover:text-[var(--clr-sky-accent)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4"
+      >
+        View résumé <span aria-hidden="true">→</span>
+      </Link>
       <article className="mt-10 grid gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(280px,0.48fr)] lg:items-start">
         <div className="prose prose-xl max-w-none text-[var(--clr-muted)]">
           <p>

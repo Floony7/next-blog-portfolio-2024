@@ -60,7 +60,7 @@ export const Hero = () => {
           <ul
             role="list"
             aria-label="Technologies"
-            className="flex justify-around list-none mx-auto lg:mx-0 gap-4 p-0 text-[var(--clr-muted)] sm:gap-5"
+            className="flex justify-around list-none mx-auto md:mx-0 gap-4 p-0 text-[var(--clr-muted)] sm:gap-5"
           >
             {technologyLogos.map(({ name, Icon }) => (
               <li key={name} title={name}>
